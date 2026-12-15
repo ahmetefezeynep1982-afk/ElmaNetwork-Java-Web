@@ -25,7 +25,7 @@ jobs:
           java-version: '17'
           cache: maven
       - name: Build TeaVM output
-        run: mvn --batch-mode clean package
+        run: mvn --batch-mode -Dmaven.wagon.http.retryHandler.count=5 package
       - name: Ensure site entry point exists
         run: cp index.html target/site/index.html
       - uses: actions/configure-pages@v5
