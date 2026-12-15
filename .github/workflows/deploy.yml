@@ -24,20 +24,21 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - name: Build browser JavaScript
+      - name: Build TeaVM output
         run: mvn --batch-mode clean package
       - name: Ensure site entry point exists
         run: cp index.html target/site/index.html
+      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: target/site
 
   deploy:
     needs: build
-    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
