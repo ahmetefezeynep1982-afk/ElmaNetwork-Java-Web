@@ -1,18 +1,49 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909">
-<title>ElmaNetwork | Web Minecraft</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090909"><title>ElmaNetwork Client</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#481018,#090909 68%);color:#fff;font:16px system-ui,Arial;display:grid;place-items:center;padding:18px}
-main{width:min(720px,100%);padding:clamp(22px,5vw,42px);background:#111;border:1px solid #48252b;border-radius:22px;box-shadow:0 24px 80px #0009}.brand{color:#ff4657;font-weight:900;letter-spacing:2px}.pill{display:inline-block;margin-top:22px;padding:6px 11px;border:1px solid #74343d;border-radius:30px;color:#ff9ba5;font-size:12px}h1{font-size:clamp(34px,7vw,56px);line-height:1.05;margin:16px 0}p{color:#c8c8c8;line-height:1.7}.server{padding:17px;background:#1b1b1b;border:1px solid #393939;border-radius:13px;margin:22px 0}.small{font-size:12px;color:#aaa;letter-spacing:1px}.address{font-size:25px;font-weight:800;margin-top:5px;overflow-wrap:anywhere}.play{display:block;text-align:center;text-decoration:none;background:#e52e43;color:white;font-weight:900;padding:17px;border-radius:12px;font-size:18px}.play:active{transform:scale(.99)}.warn{margin-top:16px;padding:14px;border-radius:12px;background:#241d10;border:1px solid #57441e;color:#f5d99c;font-size:14px}.foot{font-size:12px;color:#888;margin-top:22px}
-</style></head>
-<body><main>
-<div class="brand">🍎 ELMANETWORK</div><span class="pill">JAVA EDITION · BROWSER CLIENT</span>
-<h1>Oyuna bağlan.</h1>
-<p>ElmaNetwork için tarayıcı istemcisi denemesi. Aşağıdaki düğme PrismarineJS'in herkese açık test istemcisini açar.</p>
-<section class="server"><div class="small">SUNUCU ADRESİ</div><div class="address">ElmaNetwork.Mcsh.io</div></section>
-<a class="play" href="https://prismarinejs.github.io/prismarine-web-client/" target="_blank" rel="noopener">WEB MİNECRAFT İSTEMCİSİNİ AÇ ↗</a>
-<div class="warn"><b>Bilmen gereken:</b> Bu, şimdilik harici test istemcisidir; ElmaNetwork'e bağlanacağı garanti değil. Projenin kendi açıklamasında masaüstü Chrome/Firefox test edildiği yazıyor. Android ve Minecraft 1.21.11 desteği doğrulanmadı. Kendi sitene gömülü, kararlı oyun için Node.js sunucusunda WebSocket köprüsü ayrıca çalıştırılmalı.</div>
-<p class="foot">Hesap güvenliği: Microsoft/Minecraft parolanı bu sayfaya veya başka bir üçüncü taraf forma girme. Resmî oturum açma akışını kullan.</p>
-</main></body></html>
+:root{--red:#ed2638;--bg:#090909;--panel:#171719;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#321014,#090909 55%);color:#fff;font-family:system-ui,Arial;min-height:100vh}
+header{padding:20px 16px;text-align:center;border-bottom:1px solid #3a171b} .logo{font-weight:1000;font-size:clamp(30px,8vw,48px);letter-spacing:2px}.logo span{color:var(--red)}.tag{color:#bbb;font-size:12px;letter-spacing:3px}
+main{width:min(900px,94%);margin:24px auto}.panel{background:#151517;border:1px solid #402025;border-radius:14px;padding:18px;box-shadow:0 12px 40px #0008}
+h1{font-size:22px;margin:0 0 8px}p{color:#bbb;line-height:1.5}.server{display:flex;justify-content:space-between;gap:12px;background:#0b0b0c;border:1px solid #333;border-radius:9px;padding:12px;margin:16px 0}.dot{color:#ffc44d;font-size:13px}
+button{border:0;border-radius:9px;background:var(--red);color:white;font-weight:800;padding:14px 18px;font-size:16px;width:100%;margin-top:10px}button.secondary{background:#29292d;border:1px solid #555}input{width:100%;background:#09090a;border:1px solid #444;border-radius:8px;color:white;padding:12px;font-size:16px;margin:6px 0 12px}
+#game{display:none}#view{height:55vh;min-height:300px;background:#111;border-radius:10px;overflow:hidden;position:relative}canvas{display:block;width:100%;height:100%}.hud{display:flex;gap:8px;justify-content:space-between;margin-top:10px}.hud button{width:48%;font-size:13px;padding:12px}.notice{font-size:12px;color:#f2c7ca;background:#301317;border:1px solid #74303a;padding:11px;border-radius:8px;margin-top:14px}
+footer{text-align:center;color:#777;font-size:12px;padding:24px}
+</style>
+</head>
+<body>
+<header><div class="logo">ELMA<span>NETWORK</span></div><div class="tag">JAVA WEB CLIENT • EARLY BUILD</div></header>
+<main>
+<section id="home" class="panel">
+<h1>ElmaNetwork Client</h1><p>Kendi tarayıcı istemcimizin ilk arayüzü. Kırmızı-siyah tasarım ve mobil ekranlar için hazırlanıyor.</p>
+<div class="server"><div><b>Sunucu</b><br>ElmaNetwork.Mcsh.io:25565</div><div class="dot">● Köprü bekleniyor</div></div>
+<label for="nick">Oyuncu adı</label><input id="nick" maxlength="16" placeholder="Oyun adın">
+<button id="preview">3D Görünümü Aç</button>
+<button class="secondary" id="info">Bağlantı bilgisi</button>
+<div class="notice">Bu sürüm henüz gerçek Minecraft sunucusuna bağlanmaz. Gerçek bağlantı için ayrıca WebSocket köprüsü ve Java 1.21.11 protokol uyumluluğu geliştirilecek. Microsoft hesabı doğrulaması atlanmaz.</div>
+</section>
+<section id="game" class="panel"><h1>ElmaNetwork — 3D test alanı</h1><p>Bu, istemcimizin kendi WebGL sahne denemesidir; henüz sunucudan gelen gerçek dünya değildir.</p><div id="view"></div><div class="hud"><button id="back" class="secondary">Menüye dön</button><button id="jump">Zıpla (test)</button></div></section>
+</main><footer>ELMANETWORK © 2026 • Kendi istemcimiz geliştiriliyor</footer>
+<script type="module">
+import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+const home=document.querySelector('#home'),game=document.querySelector('#game'),view=document.querySelector('#view');
+let renderer,scene,camera,raf;
+document.querySelector('#preview').onclick=()=>{home.style.display='none';game.style.display='block';start()};
+document.querySelector('#back').onclick=()=>{game.style.display='none';home.style.display='block';if(raf)cancelAnimationFrame(raf);if(renderer){renderer.dispose();view.innerHTML=''}};
+document.querySelector('#info').onclick=()=>alert('Gerçek sunucu bağlantısı henüz hazır değil. Önce WebSocket köprüsü geliştirilecek.');
+document.querySelector('#jump').onclick=()=>{if(camera)camera.position.y=3.2};
+function start(){
+scene=new THREE.Scene();scene.background=new THREE.Color(0x87a9d1);scene.fog=new THREE.Fog(0x87a9d1,12,35);
+camera=new THREE.PerspectiveCamera(70,view.clientWidth/view.clientHeight,.1,100);camera.position.set(5,4,7);camera.lookAt(0,0,0);
+renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(view.clientWidth,view.clientHeight);view.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x667744,2));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(5,10,4);scene.add(sun);
+const mats=[0x6caa48,0x795334,0x888888,0x3d8fca].map(c=>new THREE.MeshStandardMaterial({color:c}));
+for(let x=-5;x<=5;x++)for(let z=-5;z<=5;z++){const h=(Math.sin(x*1.7+z)*.35+Math.cos(z*1.3)*.25);const b=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),mats[0]);b.position.set(x,Math.floor(h)-.5,z);scene.add(b);if((x+z)%5===0){const trunk=new THREE.Mesh(new THREE.BoxGeometry(.35,1.5,.35),mats[1]);trunk.position.set(x,1,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.3,1.5),mats[0]);crown.position.set(x,2.2,z);scene.add(crown)}}
+const grid=new THREE.GridHelper(30,30,0x555555,0x777777);grid.position.y=-1.01;scene.add(grid);
+const resize=()=>{if(!renderer)return;camera.aspect=view.clientWidth/view.clientHeight;camera.updateProjectionMatrix();renderer.setSize(view.clientWidth,view.clientHeight)};new ResizeObserver(resize).observe(view);
+let t=0;function draw(){raf=requestAnimationFrame(draw);t+=.003;camera.position.x=5+Math.sin(t)*.3;camera.lookAt(0,0,0);renderer.render(scene,camera)}draw();
+}
+</script></body></html>
