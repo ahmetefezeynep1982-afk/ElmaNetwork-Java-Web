@@ -1,4 +1,4 @@
-name: ElmaNetwork Java browser test
+name: Publish ElmaNetwork website
 
 on:
   push:
@@ -15,30 +15,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-          cache: maven
-      - name: Build TeaVM output
-        run: mvn --batch-mode --errors -Dmaven.wagon.http.retryHandler.count=5 package
-      - name: Ensure site entry point exists
-        run: cp index.html target/site/index.html
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: target/site
-
   deploy:
-    needs: build
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - id: deployment
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Prepare static website
+        run: |
+          mkdir -p _site
+          cp index.html _site/index.html
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy website
+        id: deployment
         uses: actions/deploy-pages@v4
