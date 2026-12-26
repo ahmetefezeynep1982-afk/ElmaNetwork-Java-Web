@@ -34,16 +34,16 @@ let renderer,scene,camera,raf;
 document.querySelector('#preview').onclick=()=>{home.style.display='none';game.style.display='block';start()};
 document.querySelector('#back').onclick=()=>{game.style.display='none';home.style.display='block';if(raf)cancelAnimationFrame(raf);if(renderer){renderer.dispose();view.innerHTML=''}};
 document.querySelector('#info').onclick=()=>alert('Gerçek sunucu bağlantısı henüz hazır değil. Önce WebSocket köprüsü geliştirilecek.');
-document.querySelector('#jump').onclick=()=>{if(camera)camera.position.y=11.5};
+document.querySelector('#jump').onclick=()=>{if(camera)camera.position.y=18};
 function start(){
-scene=new THREE.Scene();scene.background=new THREE.Color(0x87a9d1);scene.fog=new THREE.Fog(0x87a9d1,28,65);
-camera=new THREE.PerspectiveCamera(70,view.clientWidth/view.clientHeight,.1,100);camera.position.set(12,9,14);camera.lookAt(0,0,0);
+scene=new THREE.Scene();scene.background=new THREE.Color(0x87a9d1);scene.fog=new THREE.Fog(0x87a9d1,45,100);
+camera=new THREE.PerspectiveCamera(55,view.clientWidth/view.clientHeight,.1,160);camera.position.set(22,16,25);camera.lookAt(0,0,0);
 renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(view.clientWidth,view.clientHeight);view.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xffffff,0x667744,2));const sun=new THREE.DirectionalLight(0xffffff,2);sun.position.set(5,10,4);scene.add(sun);
 const mats=[0x6caa48,0x795334,0x888888,0x3d8fca].map(c=>new THREE.MeshStandardMaterial({color:c}));
 for(let x=-5;x<=5;x++)for(let z=-5;z<=5;z++){const h=(Math.sin(x*1.7+z)*.35+Math.cos(z*1.3)*.25);const b=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),mats[0]);b.position.set(x,Math.floor(h)-.5,z);scene.add(b);if((x+z)%5===0){const trunk=new THREE.Mesh(new THREE.BoxGeometry(.35,1.5,.35),mats[1]);trunk.position.set(x,1,z);scene.add(trunk);const crown=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.3,1.5),mats[0]);crown.position.set(x,2.2,z);scene.add(crown)}}
 const grid=new THREE.GridHelper(30,30,0x555555,0x777777);grid.position.y=-1.01;scene.add(grid);
 const resize=()=>{if(!renderer)return;camera.aspect=view.clientWidth/view.clientHeight;camera.updateProjectionMatrix();renderer.setSize(view.clientWidth,view.clientHeight)};new ResizeObserver(resize).observe(view);
-let t=0;function draw(){raf=requestAnimationFrame(draw);t+=.003;camera.position.x=12+Math.sin(t)*.3;camera.lookAt(0,.2,0);renderer.render(scene,camera)}draw();
+let t=0;function draw(){raf=requestAnimationFrame(draw);t+=.003;camera.position.x=22+Math.sin(t)*.3;camera.position.z=25;camera.lookAt(0,.2,0);renderer.render(scene,camera)}draw();
 }
 </script></body></html>
