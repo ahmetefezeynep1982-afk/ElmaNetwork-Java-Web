@@ -1,1 +1,33 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ElmaNetwork Java Test</title><style>body{background:#090909;color:#eee;font:16px Arial;padding:24px}main{max-width:760px;margin:auto;background:#151515;border:1px solid #333;border-radius:14px;padding:22px}.brand{color:#ff4050;font-weight:bold}p{color:#ccc;line-height:1.6}</style></head><body><main><div class="brand">🍎 ELMANETWORK · JAVA WEB TEST</div><h1>Java → Tarayıcı denemesi</h1><p>TeaVM tarafından üretilen JavaScript dosyası yükleniyor.</p><p id="state">Bekleniyor…</p><p>Bu test Java kodunun JavaScript'e derlenmesini dener. Tam Java 21 JVM'si değildir ve Minecraft içermez. Sonucu görmek için tarayıcı geliştirici konsolunda <b>Hello ElmaNetwork!</b> mesajını kontrol et.</p></main><script src="./hello.js"></script><script>document.getElementById('state').textContent='hello.js yüklendi; konsolu kontrol et.';</script></body></html>
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>ElmaNetwork | Tarayıcıdan Oyna</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#401016 0,#12090b 42%,#070707 78%);color:#f5f5f5;font:16px system-ui,Arial;display:grid;place-items:center;padding:20px}
+    main{width:min(760px,100%);background:#111;border:1px solid #3b2528;border-radius:22px;padding:clamp(22px,5vw,42px);box-shadow:0 24px 80px #0009}
+    .brand{color:#ff4657;font-weight:900;letter-spacing:2px}.tag{display:inline-block;margin-top:24px;padding:7px 12px;border:1px solid #6d333a;border-radius:99px;color:#ff9aa3;font-size:13px}
+    h1{font-size:clamp(32px,7vw,54px);line-height:1.04;margin:16px 0}p{color:#c7c7c7;line-height:1.7}.server{margin:24px 0;padding:18px;background:#1b1b1b;border:1px solid #393939;border-radius:14px}
+    .label{font-size:12px;color:#aaa;text-transform:uppercase;letter-spacing:1.4px}.address{font-size:clamp(20px,4vw,28px);font-weight:800;overflow-wrap:anywhere;margin-top:7px}
+    .status{display:flex;gap:10px;align-items:flex-start;padding:14px;background:#241b0d;border:1px solid #62451d;border-radius:12px;color:#ffd58a}
+    .dot{width:9px;height:9px;flex:none;margin-top:6px;border-radius:50%;background:#e5a53c}
+    .note{font-size:13px;color:#999;margin-top:22px}a{color:#ff6876}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">🍎 ELMANETWORK</div>
+    <div class="tag">JAVA EDITION · WEB CLIENT</div>
+    <h1>Macera tarayıcıda başlayacak.</h1>
+    <p>ElmaNetwork sunucusunun adresi bağlantı ayarlarına eklendi. Bu sayfa şu anda arayüz ve sunucu yapılandırmasıdır; oynanabilir Minecraft istemcisi henüz bağlanmış değil.</p>
+    <section class="server">
+      <div class="label">Sunucu adresi</div>
+      <div class="address" id="server-address">ElmaNetwork.Mcsh.io</div>
+    </section>
+    <div class="status"><span class="dot"></span><span><b>Bağlantı köprüsü gerekli.</b><br>Tarayıcı istemcisinin Java sunucusuna bağlanabilmesi için güvenli bir WebSocket köprüsü kurulmalı ve Minecraft sürüm uyumluluğu doğrulanmalı.</span></div>
+    <p class="note">Güvenlik: Microsoft/Minecraft hesabı parolanı bu siteye yazma. Resmî kimlik doğrulama akışı kullanılmalıdır.</p>
+  </main>
+</body>
+</html>
