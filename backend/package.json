@@ -1,0 +1,10 @@
+{
+  "name": "elmanetwork-ws-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Restricted WebSocket-to-Minecraft TCP bridge for ElmaNetwork",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "ws": "^8.18.0" }
+}
