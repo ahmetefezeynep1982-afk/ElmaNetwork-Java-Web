@@ -79,7 +79,8 @@ wss.on("connection", ws => {
   tcp.once("connect", () => clearTimeout(connectTimeout));
   tcp.on("data", data => {
     if (ws.readyState === WebSocket.OPEN) {
-      if (!ws.send(data, { binary: true })) tcp.pause();
+      ws.send(data, { binary: true }, err => { if (err) closeBoth(); });
+      if (ws.bufferedAmount > 2 * 1024 * 1024) closeBoth();
     }
   });
   ws.on("message", (data, isBinary) => {
@@ -88,10 +89,9 @@ wss.on("connection", ws => {
     if (now - windowStart >= 1000) { windowStart = now; byteWindow = 0; }
     byteWindow += data.length;
     if (byteWindow > MAX_BYTES_PER_SECOND) return closeBoth();
-    if (!tcp.write(data)) ws.pause();
+    if (!tcp.write(data) && ws._socket) ws._socket.pause();
   });
-  ws.on("drain", () => tcp.resume());
-  tcp.on("drain", () => ws.resume());
+  tcp.on("drain", () => { if (ws._socket) ws._socket.resume(); });
   tcp.on("error", () => { if (ws.readyState === WebSocket.OPEN) ws.close(1011, "Minecraft server unavailable"); cleanup(); });
   tcp.on("close", () => { if (ws.readyState === WebSocket.OPEN) ws.close(1000, "Minecraft server closed"); cleanup(); });
   ws.on("close", cleanup);
